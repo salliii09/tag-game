@@ -23,7 +23,7 @@ footer{text-align:center;color:#6f849d;font-size:10px;padding:18px}
 <div class="panel"><h2>プレイヤー設定</h2>
 <div class="field"><label>表示する名前</label><input id="name" maxlength="12" placeholder="名前を入力"></div>
 <div class="field"><label>位置情報の更新間隔</label><select id="interval"><option value="5">5秒</option><option value="10" selected>10秒</option><option value="30">30秒</option></select></div>
-<button class="btn primary" id="create">ルームを作成</button>
+<button type="button" class="btn primary" id="create">RESUME　→</button>
 <div class="field" style="margin-top:18px"><label>友達から届いたルームコード</label><input id="joinCode" maxlength="8" placeholder="例：A1B2C"></div>
 <button class="btn secondary" id="join">ルームに参加</button>
 <p class="note">アカウント登録は不要。通信にはPeerJSの接続サービスを利用します。参加者同士の直接通信が成立しないネットワークでは接続できない場合があります。</p></div>
@@ -54,7 +54,7 @@ function handlePacket(packet,conn){
 function broadcastRoster(){const p={type:'roster',roster};connections.forEach(c=>{try{c.send(p)}catch(e){}});updateMembers()}
 function updateMembers(){const all=[{name:myName,role:'あなた'},...Object.values(roster)];$('members').replaceChildren();all.forEach(p=>{const el=document.createElement('span');el.className='member';el.textContent=p.name+' · '+(p.role||'参加中');$('members').append(el)})}
 function drawPlayer(p){if(!map||!Number.isFinite(p.lat)||!Number.isFinite(p.lng))return;const color=colors[p.role]||colors['逃げる人'];const icon=L.divIcon({className:'',html:'<div style="width:17px;height:17px;border-radius:50%;background:'+color+';border:3px solid #071326;box-shadow:0 0 0 3px #ffffff55"></div>',iconSize:[17,17],iconAnchor:[8,8]});if(!markers[p.id])markers[p.id]=L.marker([p.lat,p.lng],{icon}).addTo(map).bindTooltip(p.name||'プレイヤー');else markers[p.id].setLatLng([p.lat,p.lng]).setIcon(icon)}
-function initMap(){if(map)return;map=L.map('map').setView([35.6812,139.7671],16);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map)}
+function initMap(){if(map)return;if(typeof L==='undefined'){$('map').innerHTML='<div style="padding:24px;color:#fff;text-align:center">地図を読み込めません。通信を確認して再読み込みしてね。</div>';$('connection').textContent='地図ライブラリの読み込み待ち';return}map=L.map('map').setView([35.6812,139.7671],16);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map)}
 function startGPS(){if(!navigator.geolocation){$('connection').textContent='この端末では位置情報を利用できません';return}if(!window.isSecureContext){$('connection').textContent='GPSにはHTTPS接続が必要です。GitHub PagesのURLで開いてね';return}
  const send=pos=>{lastPos={lat:pos.coords.latitude,lng:pos.coords.longitude};const p={type:'state',id:myId,name:myName,role:'逃げる人',...lastPos};drawPlayer(p);if(map&&Object.keys(markers).length===1)map.setView([p.lat,p.lng],17);sendPacket(p);$('connection').textContent='GPS共有中 · 精度 約'+Math.round(pos.coords.accuracy)+'m'};
  watchId=navigator.geolocation.watchPosition(send,err=>{$('connection').textContent='位置情報エラー：'+(err.code===1?'位置情報を許可してね':err.message)},{enableHighAccuracy:true,maximumAge:3000,timeout:15000});
@@ -65,7 +65,7 @@ function enterRoom(code,isHost){roomCode=code;host=isHost;myId=Math.random().toS
  else{peer=new Peer();peer.on('open',()=>{const conn=peer.connect('tag-'+code,{reliable:true});connections=[conn];conn.on('open',()=>{conn.send({type:'hello',id:myId,name:myName});$('connection').textContent='ルームに接続しました';startGPS()});conn.on('data',d=>handlePacket(d,conn));conn.on('error',e=>$('connection').textContent='接続エラー：'+e.type)});}
  peer.on('error',e=>{$('connection').textContent='通信エラー：'+e.type+'（コードを確認して再接続してね）'});
 }
-$('create').onclick=()=>{const code=Math.random().toString(36).slice(2,7).toUpperCase();enterRoom(code,true)};
+$('create').addEventListener('click',()=>{const code=Math.random().toString(36).slice(2,7).toUpperCase();enterRoom(code,true)});
 $('join').onclick=()=>{const code=$('joinCode').value.trim().toUpperCase();if(!code){alert('ルームコードを入力してね');return}enterRoom(code,false)};
 $('share').onclick=async()=>{const url=location.origin+location.pathname+'?room='+roomCode;try{await navigator.clipboard.writeText(url);$('share').textContent='招待リンクをコピーしました'}catch{$('share').textContent=url}};
 $('send').onclick=()=>{const text=$('chatInput').value.trim();if(!text)return;const p={type:'chat',name:myName,text};addChat(myName,text);sendPacket(p);$('chatInput').value=''};
