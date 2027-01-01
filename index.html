@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08162b"><title>TAG! — GPS TAG GAME</title>
+<style>
+:root{--bg:#071326;--panel:#10223b;--panel2:#142b49;--lime:#d7ff35;--cyan:#69e7e4;--muted:#9cb0c8;--white:#f4f8ff;--line:#294361;--red:#ff5c73}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#183d58 0,transparent 45%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Noto Sans JP",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 20px 12px;max-width:760px;margin:auto}.logo{font-weight:1000;letter-spacing:.12em;font-size:27px}.logo b{color:var(--lime)}.sub{font-size:10px;color:var(--muted);letter-spacing:.2em}
+main{max-width:760px;margin:auto;padding:10px 18px 50px}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:.18em;font-weight:800;margin:18px 0 8px}.hero{font-size:clamp(29px,8vw,48px);line-height:1.1;font-weight:950;margin:0 0 10px}.lead{color:var(--muted);line-height:1.7;font-size:14px;margin:0 0 24px}
+.panel{background:linear-gradient(145deg,rgba(20,43,73,.96),rgba(12,30,52,.96));border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0;box-shadow:0 14px 40px #0002}.panel h2{font-size:16px;margin:0 0 15px;letter-spacing:.04em}.field{margin:14px 0}.field label{display:flex;justify-content:space-between;font-size:12px;color:#c5d3e4;margin-bottom:8px}.field input,.field select{width:100%;background:#07182d;border:1px solid #35516e;border-radius:12px;padding:13px;color:var(--white);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--lime)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{background:#0a1b31;border:1px solid #35516e;color:var(--white);border-radius:12px;padding:12px;text-align:center;font-size:13px;cursor:pointer}.choice.active{border-color:var(--lime);color:var(--lime);background:#d7ff3510}
+.btn{width:100%;border:0;border-radius:14px;padding:16px 18px;font-size:14px;font-weight:900;letter-spacing:.1em;cursor:pointer}.primary{background:var(--lime);color:#101b20;box-shadow:0 7px 0 #92b51d}.secondary{background:#183552;color:var(--white);border:1px solid #42617e}.btn:active{transform:translateY(2px);box-shadow:none}.note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:12px}.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pill{font-size:10px;color:var(--lime);border:1px solid #718a2a;padding:6px 9px;border-radius:99px;letter-spacing:.1em}.members{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.member{padding:12px 6px;text-align:center;border:1px solid var(--line);border-radius:13px;background:#091a2e}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--lime),var(--cyan));color:#102033;display:grid;place-items:center;font-weight:900;margin:0 auto 7px}.member small{display:block;color:var(--muted);font-size:10px}
+.role{font-size:clamp(42px,13vw,70px);font-weight:1000;text-align:center;padding:38px 8px;color:var(--lime);letter-spacing:.08em}.role.runner{color:var(--cyan)}.qr{display:block;width:190px;height:190px;margin:15px auto;background:white;padding:8px;border-radius:12px}.url{word-break:break-all;text-align:center;color:var(--cyan);font-size:12px;margin:12px 0}
+.mapbox{height:310px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,#102c43,#071a2c);display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px}.mapbox strong{display:block;color:var(--white);font-size:15px;margin:8px}.tagdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lime);margin:0 5px}.safety{border-left:3px solid var(--lime);padding:10px 12px;background:#d7ff350a;color:#c6d5e5;font-size:11px;line-height:1.7;border-radius:0 10px 10px 0}
+footer{text-align:center;color:#6f849d;font-size:10px;padding:18px}
+@media(min-width:600px){main{padding-top:24px}.panel{padding:24px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">TAG<b>!</b></div><div class="sub">GPS MULTIPLAYER TAG</div></div><span class="pill">BETA / PROTOTYPE</span></header>
+<main>
+<section id="home">
+<div class="eyebrow">CREATE YOUR GAME</div><h1 class="hero">CHASE THE<br><span style="color:var(--lime)">MOMENT.</span></h1><p class="lead">友達と集まって、作戦を立てて、TAG!を楽しもう。</p>
+<div class="panel"><h2>ROOM SETTINGS</h2>
+<div class="field"><label>プレイヤー人数 <span id="countLabel">4人</span></label><input id="count" type="range" min="2" max="12" value="4"></div>
+<div class="field"><label>鬼の先行時間</label><select id="delay"><option value="30">30秒</option><option value="60" selected>1分</option><option value="120">2分</option><option value="180">3分</option></select></div>
+<div class="field"><label>位置情報の更新間隔</label><select id="interval"><option value="30">30秒</option><option value="60" selected>1分</option><option value="120">2分</option><option value="180">3分</option><option value="300">5分</option></select></div>
+<div class="field"><label>捕まった人のルール</label><div class="grid" id="caughtChoices"><button class="choice active" data-value="spectate">観戦モード</button><button class="choice" data-value="leave">退出</button><button class="choice" data-value="tagger">鬼になる</button></div></div>
+<button class="btn primary" id="create">RESUME　→</button><p class="note">※この画面は試作版です。現在は画面の流れを確認できます。複数端末でのリアルタイム同期・チャット・GPS共有にはサーバー接続が必要です。</p>
+</div>
+<div class="safety">安全のため、許可された公園などの場所で遊んでね。道路・水辺・立入禁止区域はエリアに含めず、スマホを見ながら走らないでください。</div>
+</section>
+<section id="lobby" class="hidden">
+<div class="eyebrow">ROOM CREATED</div><h1 class="hero">INVITE<br><span style="color:var(--lime)">YOUR CREW.</span></h1>
+<div class="panel"><div class="topline"><h2>ROOM CODE</h2><span class="pill" id="roomCode">----</span></div><img class="qr" id="qr" alt="招待QRコード"><div class="url" id="inviteUrl"></div><button class="btn secondary" id="copy">招待URLをコピー</button><p class="note">招待URLは知っている友達にだけ共有してね。今は招待画面のプレビューです。</p></div>
+<div class="panel"><div class="topline"><h2>MEMBERS</h2><span class="pill">LOBBY</span></div><div class="members" id="members"></div><button class="btn primary" id="readyRole" style="margin-top:18px">READY　→</button></div>
+</section>
+<section id="roleScreen" class="hidden">
+<div class="eyebrow">SECRET ROLE</div><div class="panel"><div class="role" id="roleText">逃げる人</div><p class="lead" style="text-align:center">自分の役割だけを確認してね。</p><button class="btn primary" id="roleOk">おっけー</button></div>
+</section>
+<section id="area" class="hidden">
+<div class="eyebrow">SET THE PLAY AREA</div><h1 class="hero">SAFE<br><span style="color:var(--lime)">ZONE.</span></h1>
+<div class="panel"><h2>プレイエリア</h2><div class="mapbox"><div><div style="font-size:30px">⌖</div><strong>マップ接続は準備中</strong>実際の地図表示・境界線の描画・位置共有は、サーバーと地図機能の接続後に有効になります。</div></div><p class="note">部屋の作成者が安全な範囲を決めてから、全員がREADYを押す想定です。</p><button class="btn primary" id="finishArea">READY　→</button></div>
+</section>
+<section id="game" class="hidden">
+<div class="eyebrow">GAME PREVIEW</div><h1 class="hero">LET'S<br><span style="color:var(--lime)">TAG!</span></h1>
+<div class="panel"><h2 id="gameStatus">鬼の先行時間</h2><div class="role" id="timer">01:00</div><p class="lead" style="text-align:center">これは画面遷移のプレビューです。実際の位置更新はまだ行われません。</p><div class="safety">プレイ中は周囲をよく見て、安全な速度で移動してね。スマホの確認は立ち止まって。</div><button class="btn secondary" id="backHome" style="margin-top:18px">ホームに戻る</button></div>
+</section>
+</main><footer>TAG! — PLAY FAIR. STAY SAFE.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let caughtRule='spectate',room='';
+$('count').addEventListener('input',e=>$('countLabel').textContent=e.target.value+'人');
+$('caughtChoices').addEventListener('click',e=>{const b=e.target.closest('button[data-value]');if(!b)return;caughtRule=b.dataset.value;document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x===b))});
+function show(id){['home','lobby','roleScreen','area','game'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+$('create').onclick=()=>{room=Math.random().toString(36).slice(2,7).toUpperCase();$('roomCode').textContent=room;const url=location.href.split('?')[0]+'?room='+room;$('inviteUrl').textContent=url;$('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(url);const n=Number($('count').value);$('members').innerHTML=Array.from({length:n},(_,i)=>'<div class="member"><div class="avatar">'+(i===0?'YOU':String(i+1))+'</div><b>'+(i===0?'あなた':'PLAYER '+(i+1))+'</b><small>'+(i===0?'HOST':'待機中')+'</small></div>').join('');show('lobby')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('inviteUrl').textContent);$('copy').textContent='コピーしました！'}catch{$('copy').textContent='URLを長押ししてコピーしてね'}};
+$('readyRole').onclick=()=>{const role=Math.random()<.25?'鬼':'逃げる人';$('roleText').textContent=role;$('roleText').className='role'+(role==='鬼'?'':' runner');show('roleScreen')};
+$('roleOk').onclick=()=>show('area');
+$('finishArea').onclick=()=>{const secs=Number($('delay').value);$('timer').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');$('gameStatus').textContent='鬼の先行時間';show('game')};
+$('backHome').onclick=()=>show('home');
+const params=new URLSearchParams(location.search);if(params.has('room')){$('inviteUrl').textContent='参加コード：'+params.get('room');}
+</script>
+</body></html>
