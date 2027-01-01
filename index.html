@@ -43,7 +43,7 @@ let peer=null,host=false,roomCode='',myName='',myId='',connections=[],map=null,m
 const colors={鬼:'#ff5c73',逃げる人:'#d7ff35',観戦:'#69e7e4'};
 function showRoom(){ $('home').classList.add('hidden');$('room').classList.remove('hidden');setTimeout(()=>{if(map)map.invalidateSize()},250)}
 function addChat(name,text){const row=document.createElement('div');row.className='msg';const b=document.createElement('b');b.textContent=name+'：';row.append(b,document.createTextNode(text));$('chatlog').append(row);$('chatlog').scrollTop=$('chatlog').scrollHeight}
-function sendPacket(packet){if(host){handlePacket(packet,null);connections.forEach(c=>{try{c.send(packet)}catch(e){}})}else if(connections[0]){try{connections[0].send(packet)}catch(e){}}}
+function sendPacket(packet){if(host){connections.forEach(c=>{try{c.send(packet)}catch(e){}})}else if(connections[0]){try{connections[0].send(packet)}catch(e){}}}
 function handlePacket(packet,conn){
  if(!packet||!packet.type)return;
  if(packet.type==='hello'&&host&&conn){conn._tagId=packet.id;roster[packet.id]={name:packet.name,role:'逃げる人'};broadcastRoster();return}
