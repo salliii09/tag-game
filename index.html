@@ -12,21 +12,71 @@ main{max-width:760px;margin:auto;padding:10px 14px 35px}.eyebrow{color:var(--lim
 .panel{background:linear-gradient(145deg,rgba(20,43,73,.96),rgba(12,30,52,.96));border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}.panel h2{font-size:15px;margin:0 0 13px}.field{margin:13px 0}.field label{display:block;font-size:12px;color:#c5d3e4;margin-bottom:7px}.field input,.field select{width:100%;background:#07182d;border:1px solid #35516e;border-radius:11px;padding:12px;color:var(--white);font:inherit}
 .btn{width:100%;border:0;border-radius:13px;padding:15px;font-size:14px;font-weight:900;letter-spacing:.06em;cursor:pointer;margin-top:8px}.primary{background:var(--lime);color:#101b20}.secondary{background:#183552;color:var(--white);border:1px solid #42617e}.note{font-size:11px;color:var(--muted);line-height:1.65}.hidden{display:none!important}
 #map{height:min(58vh,520px);min-height:330px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#132b43}.maptools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.maptools button{background:#183552;color:white;border:1px solid #42617e;border-radius:10px;padding:10px 12px}.maptools .zoom{font-size:18px;font-weight:900;min-width:46px}.maptools button.active{background:var(--lime);color:#101b20}.rolebox{padding:14px;border-radius:12px;background:#07182d;border:1px solid #35516e;margin-top:12px}.rolevalue{font-size:28px;font-weight:1000;color:var(--lime);margin-top:4px}.status{font-size:12px;color:var(--cyan);margin:8px 0}.members{display:flex;gap:7px;flex-wrap:wrap}.member{background:#091a2e;border:1px solid var(--line);padding:7px 10px;border-radius:20px;font-size:11px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.chatlog{height:180px;overflow:auto;background:#07182d;border-radius:12px;padding:10px;font-size:13px}.msg{padding:6px 0;border-bottom:1px solid #203752;overflow-wrap:anywhere}.msg b{color:var(--cyan)}.chatrow{display:flex;gap:7px;margin-top:8px}.chatrow input{min-width:0;flex:1;background:#07182d;border:1px solid #35516e;border-radius:10px;padding:12px;color:white;font:inherit}.chatrow button{background:var(--lime);border:0;border-radius:10px;padding:0 15px;font-weight:900}.exit-btn{display:block;width:auto;margin:18px auto 0;padding:9px 13px;background:transparent;border:1px solid #42536a;border-radius:10px;color:#9cb0c8;font-size:11px}
-footer{text-align:center;color:#6f849d;font-size:10px;padding:18px}
+
+/* Mobile-first portrait title screen */
+body{min-height:100svh;overflow-x:hidden;background:#070d22}
+#home,#profileScreen,#playScreen{min-height:calc(100svh - 58px)}
+header{display:none}
+main{max-width:520px;min-height:100svh;padding:0;position:relative;isolation:isolate}
+#home{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;overflow:hidden;background:linear-gradient(180deg,rgba(5,10,30,.18),rgba(5,10,30,.72)),radial-gradient(ellipse at 50% 28%,#9c4b9b 0%,#402c73 26%,#14234b 58%,#070d22 100%)}
+#home:before,#home:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+#home:before{inset:-20%;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(116,235,255,.12) 39px 40px,transparent 41px 82px);transform:perspective(500px) rotateX(58deg) translateY(28%);animation:roadmove 7s linear infinite}
+#home:after{width:150vw;height:45vh;bottom:-12vh;left:-25vw;background:radial-gradient(ellipse,rgba(216,255,53,.25),transparent 65%);filter:blur(20px);animation:glowpulse 3s ease-in-out infinite alternate}
+@keyframes roadmove{to{background-position:0 164px}}
+@keyframes glowpulse{to{opacity:.45;transform:scale(1.15)}}
+.home-kicker{font-size:11px;letter-spacing:.35em;color:#d9efff;font-weight:800;margin-bottom:18px}
+.home-logo{font-size:clamp(76px,22vw,116px);font-weight:1000;line-height:.9;letter-spacing:-.08em;text-shadow:0 8px 35px #050817,0 0 28px #a9f9ff66}
+.home-logo b{color:var(--lime)}
+.home-tagline{font-size:11px;letter-spacing:.25em;color:#d5e5ff;margin:18px 0 48px}
+.home-actions{width:min(100%,330px);display:grid;gap:13px}
+.home-actions .btn{margin:0;min-height:58px;font-size:15px;box-shadow:0 8px 28px #03081777}
+#profileScreen,#playScreen{padding:34px 20px;background:linear-gradient(160deg,#14244a,#081326 68%);min-height:100svh}
+.screen-title{font-size:29px;font-weight:950;margin:0 0 8px}
+.screen-lead{font-size:13px;color:var(--muted);margin:0 0 25px;line-height:1.7}
+.back-btn{background:transparent;border:1px solid #49617c;color:#dce8f7;border-radius:12px;padding:11px 16px;font-weight:800;margin-bottom:24px}
+#profileScreen .panel,#playScreen .panel{margin-top:0}
+#room{padding:10px 14px 35px}
+footer{display:none}
+
 </style>
 </head>
 <body>
 <header><div><div class="logo">TAG<b>!</b></div><div class="sub">GPS MULTIPLAYER TAG</div></div><span class="sub">NO ACCOUNT</span></header>
 <main>
 <section id="home">
-<div class="eyebrow">GPS TAG GAME</div><h1 class="hero">CHASE THE<br><span style="color:var(--lime)">MOMENT.</span></h1><p class="lead">ログインなしでルームに参加。まずは安全な場所で位置共有を試そう。</p>
-<div class="panel"><h2>プレイヤー設定</h2>
+<div class="home-kicker">GPS MULTIPLAYER GAME</div>
+<div class="home-logo">TAG<b>!</b></div>
+<div class="home-tagline">CHASE · HIDE · SURVIVE</div>
+<div class="home-actions">
+<button type="button" class="btn secondary" id="openProfile">プロフィール設定</button>
+<button type="button" class="btn primary" id="openPlay">PLAY　→</button>
+</div>
+</section>
+<section id="profileScreen" class="hidden">
+<button class="back-btn" id="profileBack">← HOME</button>
+<h1 class="screen-title">プロフィール設定</h1>
+<p class="screen-lead">ゲームで表示する名前と位置情報の更新間隔を設定しよう。</p>
+<div class="panel">
 <div class="field"><label>表示する名前</label><input id="name" maxlength="12" placeholder="名前を入力"></div>
 <div class="field"><label>位置情報の更新間隔</label><select id="interval"><option value="5">5秒</option><option value="10" selected>10秒</option><option value="30">30秒</option></select></div>
-<button type="button" class="btn primary" id="create">RESUME　→</button>
-<div class="field" style="margin-top:18px"><label>友達から届いたルームコード</label><input id="joinCode" maxlength="8" placeholder="例：A1B2C"></div>
+<button type="button" class="btn primary" id="saveProfile">保存する</button>
+<p class="note" id="profileSaved" aria-live="polite"></p>
+</div>
+</section>
+<section id="playScreen" class="hidden">
+<button class="back-btn" id="playBack">← HOME</button>
+<h1 class="screen-title">PLAY</h1>
+<p class="screen-lead">友達と同じルームに入ってゲームを始めよう！</p>
+<div class="panel">
+<h2>ルームを作成</h2>
+<button type="button" class="btn primary" id="create">ルームを作成　→</button>
+</div>
+<div class="panel">
+<h2>友達のルームに参加</h2>
+<div class="field"><label>ルームコード</label><input id="joinCode" maxlength="8" placeholder="例：A1B2C"></div>
 <button class="btn secondary" id="join">ルームに参加</button>
-<p class="note">アカウント登録は不要。通信にはPeerJSの接続サービスを利用します。参加者同士の直接通信が成立しないネットワークでは接続できない場合があります。</p></div>
+</div>
+<p class="note">ログイン不要。位置情報はルームに参加している間だけ共有されます。遊ぶときは許可された安全な場所を選び、移動中は画面を見続けないでね。</p>
 </section>
 <section id="room" class="hidden">
 <div class="eyebrow">LIVE ROOM</div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>ROOM CODE</h2><strong id="code" style="color:var(--lime);letter-spacing:.15em;font-size:22px"></strong></div><button class="btn secondary" id="share">招待リンクをコピー</button><div class="status" id="connection">接続準備中…</div><div class="status" id="gpsStatus">位置情報を確認する準備中…</div><div class="members" id="members"></div></div>
@@ -42,6 +92,16 @@ const $=id=>document.getElementById(id);
 let peer=null,host=false,roomCode='',myName='',myId='',myRole='未決定',connections=[],map=null,markers={},watchId=null,lastPos=null,sendTimer=null,intervalMs=10000,roster={},areaPoints=[],areaLayer=null,drawingArea=false;
 const colors={鬼:'#ff5c73',逃げる人:'#d7ff35',観戦:'#69e7e4'};
 function showRoom(){ $('home').classList.add('hidden');$('room').classList.remove('hidden');setTimeout(()=>{if(map)map.invalidateSize()},250)}
+
+function showScreen(id){['home','profileScreen','playScreen'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function loadProfile(){try{const p=JSON.parse(localStorage.getItem('tagProfile')||'{}');if(p.name)$('name').value=p.name;if(p.interval)$('interval').value=p.interval}catch(e){}}
+$('openProfile').onclick=()=>{loadProfile();showScreen('profileScreen')};
+$('openPlay').onclick=()=>{loadProfile();showScreen('playScreen')};
+$('profileBack').onclick=()=>showScreen('home');
+$('playBack').onclick=()=>showScreen('home');
+$('saveProfile').onclick=()=>{const name=$('name').value.trim();if(!name){$('profileSaved').textContent='名前を入力してね。';return}localStorage.setItem('tagProfile',JSON.stringify({name,interval:$('interval').value}));$('profileSaved').textContent='保存しました！';};
+loadProfile();
+
 function addChat(name,text){const row=document.createElement('div');row.className='msg';const b=document.createElement('b');b.textContent=name+'：';row.append(b,document.createTextNode(text));$('chatlog').append(row);$('chatlog').scrollTop=$('chatlog').scrollHeight}
 function sendPacket(packet){if(host){connections.forEach(c=>{try{c.send(packet)}catch(e){}})}else if(connections[0]){try{connections[0].send(packet)}catch(e){}}}
 function handlePacket(packet,conn){
@@ -71,8 +131,8 @@ function enterRoom(code,isHost){roomCode=code;host=isHost;myId=Math.random().toS
  else{peer=new Peer();peer.on('open',()=>{const conn=peer.connect('tag-'+code,{reliable:true});connections=[conn];conn.on('open',()=>{conn.send({type:'hello',id:myId,name:myName});$('connection').textContent='ルームに接続しました'});conn.on('data',d=>handlePacket(d,conn));conn.on('error',e=>$('connection').textContent='接続エラー：'+e.type)});}
  peer.on('error',e=>{$('connection').textContent='通信エラー：'+e.type+'（コードを確認して再接続してね）'});
 }
-$('create').addEventListener('click',()=>{const code=Math.random().toString(36).slice(2,7).toUpperCase();enterRoom(code,true)});
-$('join').onclick=()=>{const code=$('joinCode').value.trim().toUpperCase();if(!code){alert('ルームコードを入力してね');return}enterRoom(code,false)};
+$('create').addEventListener('click',()=>{loadProfile();if(!$('name').value.trim()){$('profileSaved').textContent='';showScreen('profileScreen');return}const code=Math.random().toString(36).slice(2,7).toUpperCase();enterRoom(code,true)});
+$('join').onclick=()=>{loadProfile();const code=$('joinCode').value.trim().toUpperCase();if(!$('name').value.trim()){showScreen('profileScreen');$('profileSaved').textContent='先に名前を設定してね。';return}if(!code){alert('ルームコードを入力してね');return}enterRoom(code,false)};
 $('share').onclick=async()=>{const url=location.origin+location.pathname+'?room='+roomCode;try{await navigator.clipboard.writeText(url);$('share').textContent='招待リンクをコピーしました'}catch{$('share').textContent=url}};
 $('send').onclick=()=>{const text=$('chatInput').value.trim();if(!text)return;const p={type:'chat',name:myName,text};addChat(myName,text);sendPacket(p);$('chatInput').value=''};
 $('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
@@ -84,6 +144,6 @@ $('clearArea').onclick=()=>{if(!host)return;drawingArea=false;areaPoints=[];if(a
 $('assignRoles').onclick=assignRoles;
 $('refresh').onclick=()=>{if(map)map.invalidateSize()};
 $('leave').onclick=()=>{if(watchId!==null)navigator.geolocation.clearWatch(watchId);connections.forEach(c=>c.close());if(peer)peer.destroy();location.href=location.pathname};
-const params=new URLSearchParams(location.search);if(params.has('room')){$('joinCode').value=params.get('room');$('name').focus()}
+const params=new URLSearchParams(location.search);if(params.has('room')){showScreen('playScreen');$('joinCode').value=params.get('room');$('name').focus()}
 </script>
 </body></html>
